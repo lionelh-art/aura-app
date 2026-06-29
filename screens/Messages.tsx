@@ -8,7 +8,9 @@ import {
   View,
 } from 'react-native';
 
-interface Props {}
+interface Props {
+  onOpenChat: () => void;
+}
 
 interface Conversation {
   id: string;
@@ -50,7 +52,7 @@ const CONVERSATIONS: Conversation[] = [
   },
 ];
 
-export default function MessagesScreen({}: Props) {
+export default function MessagesScreen({ onOpenChat }: Props) {
   return (
     <SafeAreaView style={styles.root}>
       <StatusBar style="dark" />
@@ -68,6 +70,7 @@ export default function MessagesScreen({}: Props) {
             key={conv.id}
             style={styles.row}
             activeOpacity={0.7}
+            onPress={conv.id === '1' ? onOpenChat : undefined}
           >
             {/* Avatar */}
             <View style={styles.avatarWrapper}>

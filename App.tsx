@@ -15,6 +15,7 @@ import AuraScreen      from './screens/Aura';
 import DiscoveryScreen from './screens/Discovery';
 import MatchScreen     from './screens/Match';
 import MessagesScreen  from './screens/Messages';
+import ChatScreen      from './screens/Chat';
 import ProfileScreen   from './screens/Profile';
 
 // ── Types ──────────────────────────────────────────────
@@ -37,9 +38,11 @@ export default function App() {
   const [step, setStep]                 = useState<OnboardingStep>('landing');
   const [activeTab, setActiveTab]       = useState<TabName>('discovery');
   const [showMatch, setShowMatch]       = useState(false);
+  const [showChat, setShowChat]         = useState(false);
 
   const goToTab = (tab: TabName) => {
     setShowMatch(false);
+    setShowChat(false);
     setActiveTab(tab);
   };
 
@@ -112,7 +115,10 @@ export default function App() {
         />
       );
     }
-    if (activeTab === 'messages') return <MessagesScreen />;
+    if (activeTab === 'messages') {
+      if (showChat) return <ChatScreen onBack={() => setShowChat(false)} />;
+      return <MessagesScreen onOpenChat={() => setShowChat(true)} />;
+    }
     if (activeTab === 'profile')  return <ProfileScreen />;
     return <DiscoveryScreen onMatch={() => setShowMatch(true)} />;
   };
