@@ -10,12 +10,12 @@ import {
 } from 'react-native';
 
 interface Props {
-  onBack: () => void;
+  onMatch: () => void;
 }
 
 const TAGS = ['Voyage', 'Humour', 'Relation sérieuse', 'Créative'];
 
-export default function DiscoveryScreen({ onBack }: Props) {
+export default function DiscoveryScreen({ onMatch }: Props) {
   return (
     <SafeAreaView style={styles.root}>
       <StatusBar style="dark" />
@@ -101,11 +101,11 @@ export default function DiscoveryScreen({ onBack }: Props) {
 
         {/* Boutons action */}
         <View style={styles.actions}>
-          <TouchableOpacity style={styles.btnSkip} activeOpacity={0.7} onPress={onBack}>
+          <TouchableOpacity style={styles.btnSkip} activeOpacity={0.7}>
             <Text style={styles.btnSkipIcon}>✕</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.btnLike} activeOpacity={0.8}>
+          <TouchableOpacity style={styles.btnLike} activeOpacity={0.8} onPress={onMatch}>
             <Text style={styles.btnLikeIcon}>♥</Text>
           </TouchableOpacity>
 
