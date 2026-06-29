@@ -10,14 +10,34 @@ import {
 
 import RegisterScreen from './screens/Register';
 import VerifyScreen from './screens/Verify';
+import AuraScreen from './screens/Aura';
+import DiscoveryScreen from './screens/Discovery';
 
-type Screen = 'onboarding' | 'register' | 'verify';
+type Screen = 'onboarding' | 'register' | 'verify' | 'aura' | 'discovery';
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('onboarding');
 
+  if (screen === 'discovery') {
+    return <DiscoveryScreen onBack={() => setScreen('aura')} />;
+  }
+
+  if (screen === 'aura') {
+    return (
+      <AuraScreen
+        onBack={() => setScreen('verify')}
+        onContinue={() => setScreen('discovery')}
+      />
+    );
+  }
+
   if (screen === 'verify') {
-    return <VerifyScreen onBack={() => setScreen('register')} />;
+    return (
+      <VerifyScreen
+        onBack={() => setScreen('register')}
+        onContinue={() => setScreen('aura')}
+      />
+    );
   }
 
   if (screen === 'register') {

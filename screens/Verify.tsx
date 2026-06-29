@@ -9,6 +9,7 @@ import {
 
 interface Props {
   onBack: () => void;
+  onContinue: () => void;
 }
 
 const REASSURANCE = [
@@ -17,7 +18,7 @@ const REASSURANCE = [
   'Données supprimées après vérification',
 ];
 
-export default function VerifyScreen({ onBack }: Props) {
+export default function VerifyScreen({ onBack, onContinue }: Props) {
   return (
     <SafeAreaView style={styles.root}>
       <StatusBar style="light" />
@@ -67,7 +68,7 @@ export default function VerifyScreen({ onBack }: Props) {
       </View>
 
       {/* Bouton ancré en bas */}
-      <TouchableOpacity style={styles.button} activeOpacity={0.7}>
+      <TouchableOpacity style={styles.button} activeOpacity={0.7} onPress={onContinue}>
         <Text style={styles.buttonLabel}>Prendre le selfie</Text>
       </TouchableOpacity>
     </SafeAreaView>
